@@ -1,0 +1,58 @@
+version: v0.4
+project:
+  name: "JSP-000699: The Squares Are Ramsey 2-Complete (Erdős #843)"
+  description: "Self-contained, pure-Mathlib Lean 4 formalization of Erdős Problem #843 (JSP-000699, Burr–Erdős 1985; Conlon–Fox–Pham 2021): under every two-coloring of the squares, every sufficiently large natural number is a sum of distinct positive squares of one color. Proved deterministically via a self-contained formalization of DeVos's short proof of Kneser's addition theorem, a dyadic Chebyshev bound for smooth-free residue density, quadratic iterated sumset growth, cyclic almost-period expansion, high-density pigeonhole interval formation, Graham's interval extension lemma, and overlapping geometric blocks."
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 11B13
+  - 11P05
+  - 05D10
+  - 68V20
+sources:
+- title: "Subset sums, completeness and colorings"
+  authors:
+  - D. Conlon
+  - J. Fox
+  - H. T. Pham
+  type: paper
+  location: "https://arxiv.org/abs/2104.14766"
+  relationship: formalizes
+  note: "arXiv:2104.14766 (2021); deterministic specialization of the Theorem 1.x / Section 3.2 strategy to P(x) = x^2 and r = 2 for Erdős Problem '#843'."
+- title: "A short proof of Kneser's addition theorem for abelian groups"
+  authors:
+  - M. DeVos
+  type: paper
+  location: "https://arxiv.org/abs/1303.3539"
+  relationship: uses
+  note: "arXiv:1303.3539 (2013); formalized in JSP000699/Kneser.lean."
+status:
+  scope: "Complete unconditional pure-Mathlib proof of Erdos843.erdos_843, Erdos843.erdos_843.variants.finset_roots, and the unfolded pure-Mathlib bridges JSP000699Audit.* and JSP000699Palomar.*."
+  toolchain: leanprover/lean4:v4.36.0
+  target_theorems:
+  - Erdos843.erdos_843
+  - Erdos843.erdos_843.variants.finset_roots
+  - JSP000699Audit.ambient_erdos_843_pure_mathlib
+  - JSP000699Audit.ambient_erdos_843_roots_pure_mathlib
+  - JSP000699Palomar.ambient_erdos_843_pure_mathlib
+  - JSP000699Palomar.ambient_erdos_843_roots_pure_mathlib
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: "Directed, reviewed, and verified by @haoruilee; clean-room pure-Mathlib v4.36.0 proof with zero sorry, zero custom axioms, and zero native_decide."
+review:
+  status: "Pre-submission verification in progress; independent maintainer review pending."
